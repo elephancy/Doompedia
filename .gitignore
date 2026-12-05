@@ -1,0 +1,40 @@
+# Android
+.gradle/
+**/build/
+local.properties
+
+# iOS
+DerivedData/
+*.xcworkspace
+ios-app/*.xcodeproj/
+**/xcuserdata/
+
+# Python
+__pycache__/
+.pytest_cache/
+
+# Generated data artifacts
+data/dumps/
+data/out/
+data/site/
+
+# IDE
+.idea/
+.vscode/
+.DS_Store
+
+# Local markers
+CHECK_ME.txt
+.qa-screenshots/
+deploy/.env
+
+# Local dependencies, build output, and data
+.env
+.env.*
+.venv/
+dist/
+node_modules/
+/datasets/
+!.env.example
+!.env.sample
+!.env.template

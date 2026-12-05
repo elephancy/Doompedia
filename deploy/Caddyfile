@@ -1,0 +1,58 @@
+:8080 {
+	root * /srv
+
+	request_body {
+		max_size 1KB
+	}
+
+	@unsafeMethods not method GET HEAD
+	respond @unsafeMethods 405
+
+	header {
+		Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; img-src 'self' data:; script-src 'self'; style-src 'self'; connect-src 'self'; upgrade-insecure-requests"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), clipboard-write=(self), web-share=(self)"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+	}
+
+	header /media/featured/* Cache-Control "public, max-age=31536000, immutable"
+
+	@packPayload {
+		path /packs/*
+		not path_regexp ^/packs/.+/(manifest|latest)[.]json$
+	}
+	header @packPayload Cache-Control "public, max-age=31536000, immutable"
+	header /packs/* Access-Control-Allow-Origin "*"
+	header /packs/* Access-Control-Allow-Methods "GET, HEAD"
+	header /packs/* Vary "Origin"
+
+	@packIndex path_regexp ^/packs/.+/(manifest|latest)[.]json$
+	header @packIndex Cache-Control "public, max-age=120, must-revalidate"
+
+	header /content/* Cache-Control "public, max-age=300, must-revalidate"
+	header /assets/* Cache-Control "public, max-age=86400"
+	header /app.js Cache-Control "public, max-age=300, must-revalidate"
+	header /styles.css Cache-Control "public, max-age=300, must-revalidate"
+
+	@brandAssets path /assets/elephant-logo.png /assets/favicon.ico
+	handle @brandAssets {
+		root * /brand
+		file_server
+	}
+
+	@staticFiles path /app.js /styles.css /robots.txt /sitemap.xml /assets/* /content/* /media/* /packs/*
+	handle @staticFiles {
+		file_server
+	}
+
+	handle {
+		# App navigation uses URL fragments; missing paths are real 404s.
+		file_server
+	}
+
+	handle_errors {
+		header Cache-Control "no-store"
+		respond "{err.status_code} {err.status_text}" {err.status_code}
+	}
+}
