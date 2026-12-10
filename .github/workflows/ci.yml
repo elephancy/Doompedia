@@ -105,14 +105,14 @@ jobs:
             exit 1
           fi
 
-          for path in / /index.html /app.js /styles.css /robots.txt /assets/favicon.ico /assets/elephant-logo.png /content/seed_en_cards.json; do
+          for path in / /index.html /app.js /styles.css /robots.txt /sitemap.xml /assets/favicon.ico /assets/elephant-logo.png /content/seed_en_cards.json; do
             curl --fail --silent --show-error "http://127.0.0.1:18080$path" >/dev/null
             curl --fail --silent --show-error --head "http://127.0.0.1:18080$path" >/dev/null
           done
           for path in / /index.html '/?source=ci' '/#/explore' '/#/saved' '/#/packs' '/#/settings' '/#/about'; do
             curl --fail --silent --show-error "http://127.0.0.1:18080$path" | cmp - web/index.html
           done
-          for path in /unknown-route /unknown-route/child /unknown-route/ /unknown.html /index.html/missing /assets/seo-missing.js /content/seo-missing.json /packs/seo-missing/manifest.json /media/seo-missing.jpg /sitemap.xml; do
+          for path in /unknown-route /unknown-route/child /unknown-route/ /unknown.html /index.html/missing /assets/seo-missing.js /content/seo-missing.json /packs/seo-missing/manifest.json /media/seo-missing.jpg; do
             expected_status=404
             # Caddy rejects walking through an existing file as a bad request.
             if [ "$path" = /index.html/missing ]; then expected_status=400; fi
