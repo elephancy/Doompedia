@@ -75,10 +75,10 @@ ksp {
 }
 
 dependencies {
-    val composeBom = platform("androidx.compose:compose-bom:2026.09.00")
+    val composeBom = platform("androidx.compose:compose-bom:2026.12.00")
     val roomVersion = "2.8.5"
 
-    implementation("androidx.core:core-ktx:1.19.1")
+    implementation("androidx.core:core-ktx:1.20.0")
     implementation("androidx.appcompat:appcompat:1.8.0")
     implementation("androidx.activity:activity-compose:1.9.1")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.4")
@@ -103,14 +103,14 @@ dependencies {
     implementation("io.coil-kt:coil:2.7.0")
     implementation("io.coil-kt:coil-compose:2.7.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-core:1.12.0")
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.12.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-core:1.13.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
 
     constraints {
-        implementation("org.jetbrains.kotlinx:kotlinx-serialization-core:1.12.0") {
+        implementation("org.jetbrains.kotlinx:kotlinx-serialization-core:1.13.0") {
             because("kotlinx.serialization 1.7.x requires Kotlin 2.x, while this project targets Kotlin 1.9.24")
         }
-        implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.12.0") {
+        implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0") {
             because("keep serialization runtime aligned with Kotlin 1.9.24 toolchain")
         }
     }
